@@ -1,0 +1,1763 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مولد ملصقات أرشيف الموارد البشرية - الجماعات الترابية</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Cairo & Amiri for authentic Moroccan administrative documents -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Cairo', 'sans-serif'],
+                        serif: ['Amiri', 'serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Custom Print & Label Styles */
+        body {
+            font-family: 'Cairo', sans-serif;
+            background-color: #f1f5f9;
+        }
+
+        .admin-header-font {
+            font-family: 'Amiri', serif;
+        }
+
+        /* Ornamental Moroccan Administrative Border */
+        .moroccan-frame {
+            border: 2.5px solid #1e293b;
+            position: relative;
+        }
+        .moroccan-frame::after {
+            content: '';
+            position: absolute;
+            top: 3px;
+            left: 3px;
+            right: 3px;
+            bottom: 3px;
+            border: 1px solid #475569;
+            pointer-events: none;
+        }
+
+        /* Print Media Queries */
+        :root {
+            --print-margin: 8mm;
+        }
+        @media print {
+            @page {
+                size: A4 portrait;
+                margin: 0;
+            }
+            html, body {
+                background: white !important;
+                margin: 0 !important;
+                padding: 0 !important;
+                width: 210mm !important;
+                overflow: visible !important;
+                -webkit-print-color-adjust: exact !important;
+                print-color-adjust: exact !important;
+            }
+            .no-print,
+            main {
+                display: none !important;
+            }
+            #print-preview-modal {
+                position: static !important;
+                display: block !important;
+                background: transparent !important;
+                padding: 0 !important;
+                overflow: visible !important;
+                inset: auto !important;
+            }
+            #print-modal-toolbar,
+            #print-modal-backdrop {
+                display: none !important;
+            }
+            #print-modal-scroll {
+                padding: 0 !important;
+                gap: 0 !important;
+                overflow: visible !important;
+                display: block !important;
+            }
+            .a4-page-wrapper {
+                margin: 0 !important;
+                padding: 0 !important;
+                display: block !important;
+                break-after: page;
+                page-break-after: always;
+            }
+            .a4-page-wrapper:last-child {
+                break-after: auto;
+                page-break-after: auto;
+            }
+            .a4-preview-page {
+                box-shadow: none !important;
+                border: none !important;
+                margin: 0 !important;
+                width: 210mm !important;
+                height: 297mm !important;
+                min-height: 297mm !important;
+                max-height: 297mm !important;
+                overflow: hidden !important;
+                box-sizing: border-box !important;
+            }
+            .hide-cut-guides .cut-guide {
+                border-color: transparent !important;
+            }
+            .show-cut-guides .cut-guide {
+                border: 1px dashed #94a3b8 !important;
+            }
+        }
+    </style>
+</head>
+<body class="text-slate-800 antialiased min-h-screen flex flex-col">
+
+    <!-- Top Navigation Bar (Hidden on Print) -->
+    <header class="no-print bg-slate-900 text-white shadow-md border-b-4 border-emerald-600 sticky top-0 z-30">
+        <div class="max-w-7xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-lg bg-emerald-600 flex items-center justify-center shadow-inner shrink-0">
+                    <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 8h14M5 8a2 2 0 110-4h14a2 2 0 110 4M5 8v10a2 2 0 002 2h10a2 2 0 002-2V8m-9 4h4"></path>
+                    </svg>
+                </div>
+                <div>
+                    <h1 class="text-lg sm:text-xl font-bold leading-tight">مولد ملصقات أرشيف الموارد البشرية</h1>
+                    <p class="text-xs text-slate-300">الجماعات الترابية • نظام الترتيب والتصنيف الإداري (بدون قاعدة بيانات)</p>
+                </div>
+            </div>
+
+            <div class="flex items-center gap-2">
+                <button onclick="openPrintPreview()" class="bg-emerald-600 hover:bg-emerald-500 active:bg-emerald-700 text-white font-bold px-4 py-2 rounded-lg shadow transition flex items-center gap-2 text-sm sm:text-base">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path>
+                    </svg>
+                    <span>معاينة وطباعة (A4)</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Notification Toast (Replaces alert) -->
+    <div id="toast-box" class="no-print fixed bottom-5 left-5 z-50 transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none">
+        <div class="bg-slate-800 text-white px-4 py-3 rounded-xl shadow-lg border-r-4 border-emerald-500 flex items-center gap-3 text-sm font-semibold">
+            <span id="toast-icon">✅</span>
+            <span id="toast-message">تمت العملية بنجاح</span>
+        </div>
+    </div>
+
+    <!-- Main Workspace -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 py-6 grid grid-cols-1 lg:grid-cols-12 gap-6">
+
+        <!-- Control Panel (Hidden on Print) -->
+        <section class="no-print lg:col-span-5 space-y-5">
+
+            <!-- 1. Quick Templates Card -->
+            <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-4">
+                <div class="flex items-center justify-between mb-3">
+                    <h2 class="font-bold text-slate-800 text-sm flex items-center gap-2">
+                        <span class="w-2 h-5 bg-emerald-600 rounded-full inline-block"></span>
+                        نماذج جاهزة لمصلحة الموارد البشرية
+                    </h2>
+                    <span class="text-xs text-slate-400">انقر للتعبئة السريعة</span>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2" id="templates-container">
+                    <!-- Populated via JS -->
+                </div>
+            </div>
+
+            <!-- 2. Label Customization Form -->
+            <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-4 space-y-4">
+                <h2 class="font-bold text-slate-800 text-sm flex items-center gap-2 border-b border-slate-100 pb-2">
+                    <span class="w-2 h-5 bg-blue-600 rounded-full inline-block"></span>
+                    تخصيص بيانات الملصق والشعار
+                </h2>
+
+                <!-- Municipality Logo Upload & Controls -->
+                <div class="bg-slate-50 border border-slate-200 rounded-lg p-3 space-y-2.5">
+                    <div class="flex items-center justify-between">
+                        <label class="text-xs font-bold text-slate-700 flex items-center gap-1.5">
+                            <span>🏛️ شعار الجماعة / الإدارة</span>
+                        </label>
+                        <label class="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-600 cursor-pointer">
+                            <input type="checkbox" id="toggle-logo" checked onchange="updateLivePreview()" class="rounded text-emerald-600 focus:ring-emerald-500">
+                            <span>إظهار الشعار</span>
+                        </label>
+                    </div>
+
+                    <div class="flex flex-wrap items-center gap-2">
+                        <label class="cursor-pointer bg-white hover:bg-slate-100 text-slate-700 border border-slate-300 font-bold text-xs px-3 py-1.5 rounded-lg transition flex items-center gap-1.5 shadow-2xs">
+                            <svg class="w-4 h-4 text-emerald-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"></path>
+                            </svg>
+                            <span>تغيير الشعار من الجهاز</span>
+                            <input type="file" id="logo-file-input" accept="image/*" onchange="handleLogoUpload(event)" class="hidden">
+                        </label>
+
+                        <button type="button" id="remove-logo-btn" onclick="resetToDefaultLogo()" class="hidden text-xs text-amber-700 hover:bg-amber-50 border border-amber-300 px-2.5 py-1.5 rounded-lg font-semibold transition">
+                            العودة إلى logo.png
+                        </button>
+                    </div>
+
+                    <div id="logo-source-status" class="text-[11px] font-semibold text-slate-500 bg-white border border-slate-200 rounded px-2 py-1 flex items-center justify-between">
+                        <span>المصدر الافتراضي: <code class="text-emerald-700 font-bold">logo.png</code> (في مجلد التطبيق)</span>
+                        <span class="text-[10px] px-1.5 py-0.5 rounded bg-slate-100 text-slate-600">تلقائي</span>
+                    </div>
+
+                    <div id="logo-options-row" class="grid grid-cols-2 gap-2 pt-1">
+                        <div>
+                            <label class="block text-[11px] font-bold text-slate-500 mb-1">نسبة حجم الشعار</label>
+                            <select id="logo-size" onchange="updateLivePreview()" class="w-full rounded-md border border-slate-300 px-2 py-1 text-xs font-semibold bg-white outline-none">
+                                <option value="sm">صغير (تلقائي متجاوب)</option>
+                                <option value="md" selected>متوسط (تلقائي متجاوب)</option>
+                                <option value="lg">كبير (تلقائي متجاوب)</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-[11px] font-bold text-slate-500 mb-1">موضع الشعار</label>
+                            <select id="logo-position" onchange="updateLivePreview()" class="w-full rounded-md border border-slate-300 px-2 py-1 text-xs font-semibold bg-white outline-none">
+                                <option value="top">أعلى الترويسة (وسط)</option>
+                                <option value="side">بجانب الترويسة (يسار)</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Administration Header -->
+                <div>
+                    <label class="block text-xs font-bold text-slate-600 mb-1">ترويسة الإدارة / الجماعة الترابية</label>
+                    <textarea id="input-header" rows="3" oninput="updateLivePreview()" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-xs leading-relaxed focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 outline-none">المملكة المغربية
+وزارة الداخلية
+عمالة إقليم بني ملال
+جماعة قصبة تادلة</textarea>
+                </div>
+
+                <!-- Department / Office Name -->
+                <div>
+                    <div class="flex items-center justify-between mb-1">
+                        <label class="block text-xs font-bold text-slate-600">اسم المصلحة أو المكتب</label>
+                        <label class="inline-flex items-center gap-1.5 text-[11px] font-semibold text-slate-600 cursor-pointer">
+                            <input type="checkbox" id="toggle-department" checked onchange="updateLivePreview()" class="rounded text-emerald-600 focus:ring-emerald-500">
+                            <span>إظهار في الملصق</span>
+                        </label>
+                    </div>
+                    <input type="text" id="input-department" value="مصلحة الموارد البشرية" oninput="updateLivePreview()" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-xs font-bold text-slate-800 focus:ring-2 focus:ring-emerald-500 outline-none" placeholder="مثال: مصلحة الموارد البشرية / مكتب تدبير المسار المهني">
+                </div>
+
+                <!-- Main Title -->
+                <div>
+                    <label class="block text-xs font-bold text-slate-600 mb-1">العنوان الرئيسي للملف / الموضوع</label>
+                    <input type="text" id="input-title" value="الكفاءة المهنية برسم سنة 2026" oninput="updateLivePreview()" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm font-bold text-slate-900 focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 outline-none" placeholder="مثال: الكفاءة المهنية برسم سنة 2026">
+                </div>
+
+                <!-- Year, Box Reference & Batch Auto-Numbering -->
+                <div class="bg-slate-50 border border-slate-200 rounded-lg p-3 space-y-2.5">
+                    <div class="grid grid-cols-2 gap-3">
+                        <div>
+                            <label class="block text-xs font-bold text-slate-600 mb-1">السنة المرجعية</label>
+                            <input type="text" id="input-year" value="2026" oninput="updateLivePreview()" class="w-full rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-sm font-bold text-center focus:ring-2 focus:ring-emerald-500 outline-none">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-600 mb-1">رقم العلبة / الملف</label>
+                            <input type="text" id="input-box" value="علبة رقم: 01" oninput="updateLivePreview()" class="w-full rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-sm font-bold text-center focus:ring-2 focus:ring-emerald-500 outline-none" placeholder="علبة رقم 01">
+                        </div>
+                    </div>
+
+                    <!-- Feature 3: Batch Auto-Numbering Toggle & Controls -->
+                    <div class="pt-1.5 border-t border-slate-200">
+                        <label class="inline-flex items-center gap-2 text-xs font-bold text-indigo-900 cursor-pointer">
+                            <input type="checkbox" id="toggle-batch-numbering" onchange="toggleBatchOptions()" class="rounded text-indigo-600 focus:ring-indigo-500">
+                            <span>🔢 توليد سلسلة علب مرقمة تلقائياً (Batch Auto-Numbering)</span>
+                        </label>
+
+                        <div id="batch-options-panel" class="hidden mt-2.5 bg-indigo-50/70 border border-indigo-200 rounded-lg p-2.5 space-y-2.5">
+                            <div class="grid grid-cols-3 gap-2">
+                                <div>
+                                    <label class="block text-[10px] font-bold text-slate-600 mb-1">من رقم</label>
+                                    <input type="number" id="batch-start" value="1" min="1" max="500" oninput="updateBatchPreviewText()" class="w-full rounded border border-indigo-300 bg-white px-2 py-1 text-xs font-bold text-center outline-none">
+                                </div>
+                                <div>
+                                    <label class="block text-[10px] font-bold text-slate-600 mb-1">عدد العلب</label>
+                                    <input type="number" id="batch-count" value="5" min="2" max="100" oninput="updateBatchPreviewText()" class="w-full rounded border border-indigo-300 bg-white px-2 py-1 text-xs font-bold text-center outline-none">
+                                </div>
+                                <div>
+                                    <label class="block text-[10px] font-bold text-slate-600 mb-1">صيغة الترقيم</label>
+                                    <select id="batch-pattern" onchange="updateBatchPreviewText()" class="w-full rounded border border-indigo-300 bg-white px-1.5 py-1 text-[11px] font-bold outline-none">
+                                        <option value="box-of">علبة رقم 01/05</option>
+                                        <option value="box-simple">علبة رقم: 01</option>
+                                        <option value="file-of">ملف 01 / 05</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="flex items-center justify-between gap-2">
+                                <span id="batch-sample-preview" class="text-[11px] font-semibold text-indigo-800 truncate">مثال: علبة رقم 01/05 ← 05/05</span>
+                                <button type="button" onclick="generateBatchToQueue()" class="bg-indigo-700 hover:bg-indigo-600 text-white font-bold text-xs px-3 py-1.5 rounded-md shadow-2xs transition shrink-0">
+                                    + توليد وإضافة السلسلة للقائمة
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Feature 4: Subtitle / List of Names with Auto-Fit & Overflow Alert -->
+                <div>
+                    <div class="flex flex-wrap items-center justify-between gap-1 mb-1">
+                        <label class="block text-xs font-bold text-slate-600">التفاصيل / لائحة الموظفين أو المتقاعدين</label>
+                        <div class="flex items-center gap-2">
+                            <select id="details-columns" onchange="updateLivePreview()" class="rounded border border-slate-300 px-1.5 py-0.5 text-[11px] font-semibold bg-slate-50 outline-none" title="توزيع الأسطر">
+                                <option value="auto" selected>تلقائي (عمودان عند الطول)</option>
+                                <option value="1">عمود واحد دائماً</option>
+                                <option value="2">عمودان دائماً (2)</option>
+                            </select>
+                            <button type="button" onclick="insertSampleRetirees()" class="text-[11px] text-emerald-700 hover:underline font-semibold">+ مثال متقاعدين</button>
+                        </div>
+                    </div>
+                    <textarea id="input-details" rows="4" oninput="updateLivePreview()" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-xs leading-relaxed focus:ring-2 focus:ring-emerald-500 outline-none" placeholder="اكتب هنا الفئة المستهدفة، الدرجات، أو الصق لائحة أسماء الموظفين / المتقاعدين..."></textarea>
+                    
+                    <!-- Live Auto-Fit & Overflow Status Indicator -->
+                    <div id="text-fit-indicator" class="mt-1.5 px-2.5 py-1.5 rounded-lg border text-[11px] font-bold flex items-center justify-between gap-2 bg-emerald-50 border-emerald-200 text-emerald-800 transition-colors">
+                        <span id="text-fit-message">✅ المساحة مثالية: النص يتناسب بوضوح مع قياس الملصق</span>
+                        <span id="text-fit-badge" class="text-[10px] px-1.5 py-0.5 rounded bg-white/80 border border-current shrink-0">ملاءمة 100%</span>
+                    </div>
+                </div>
+
+                <!-- Color Coding & Label Format -->
+                <div class="grid grid-cols-1 gap-3 pt-1">
+                    <div>
+                        <div class="flex items-center justify-between mb-1.5">
+                            <label class="block text-xs font-bold text-slate-600">لون التصنيف (كود الأرشيف)</label>
+                            <span id="active-color-name" class="text-[11px] font-bold text-emerald-700">أخضر ملكي</span>
+                        </div>
+                        <div class="flex flex-wrap items-center gap-2" id="color-picker">
+                            <button type="button" onclick="selectColor('emerald')" data-color="emerald" class="color-btn w-7 h-7 rounded-full bg-emerald-700 ring-2 ring-offset-2 ring-emerald-700 transition" title="أخضر ملكي"></button>
+                            <button type="button" onclick="selectColor('blue')" data-color="blue" class="color-btn w-7 h-7 rounded-full bg-blue-800 opacity-75 hover:opacity-100 transition" title="أزرق رسمي"></button>
+                            <button type="button" onclick="selectColor('red')" data-color="red" class="color-btn w-7 h-7 rounded-full bg-red-800 opacity-75 hover:opacity-100 transition" title="أحمر قاني (تقاعد / هام)"></button>
+                            <button type="button" onclick="selectColor('amber')" data-color="amber" class="color-btn w-7 h-7 rounded-full bg-amber-600 opacity-75 hover:opacity-100 transition" title="ذهبي / مغربي"></button>
+                            <button type="button" onclick="selectColor('teal')" data-color="teal" class="color-btn w-7 h-7 rounded-full bg-teal-700 opacity-75 hover:opacity-100 transition" title="أخضر تركوازي"></button>
+                            <button type="button" onclick="selectColor('purple')" data-color="purple" class="color-btn w-7 h-7 rounded-full bg-purple-800 opacity-75 hover:opacity-100 transition" title="بنفسجي إداري"></button>
+                            <button type="button" onclick="selectColor('slate')" data-color="slate" class="color-btn w-7 h-7 rounded-full bg-slate-700 opacity-75 hover:opacity-100 transition" title="رمادي فحمي"></button>
+                            <button type="button" onclick="selectColor('black')" data-color="black" class="color-btn w-7 h-7 rounded-full bg-neutral-950 opacity-75 hover:opacity-100 transition" title="أسود كلاسيكي"></button>
+
+                            <!-- Custom Color Picker -->
+                            <label class="relative inline-flex items-center gap-1.5 cursor-pointer bg-slate-100 hover:bg-slate-200 border border-slate-300 rounded-full px-2.5 py-1 text-[11px] font-bold text-slate-700 transition" title="اختر لوناً مخصصاً">
+                                <input type="color" id="custom-color-input" value="#0f766e" oninput="selectCustomColor(this.value)" class="w-4 h-4 rounded-full border-0 p-0 bg-transparent cursor-pointer">
+                                <span>لون مخصص</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-bold text-slate-600 mb-1.5">شكل وحجم الملصق</label>
+                        <select id="input-format" onchange="updateLayoutMode()" class="w-full rounded-lg border border-slate-300 px-2.5 py-2 text-xs font-bold bg-slate-50 focus:ring-2 focus:ring-emerald-500 outline-none">
+                            <option value="spine-wide">كعب علبة أرشيف عريض (95×275mm - 2 في الصفحة)</option>
+                            <option value="spine-narrow">كعب كرونو ضيق (65×275mm - 3 في الصفحة A4)</option>
+                            <option value="cover-a5">ملصق واجهة ملف كبير (190×135mm - نصف صفحة A5)</option>
+                            <option value="cover-full">ملصق واجهة ملف كامل (190×275mm - صفحة A4)</option>
+                            <option value="custom">قياس مخصص (بالمليمتر mm)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Custom Dimensions Panel (Shown when 'custom' is selected) -->
+                <div id="custom-dimensions-panel" class="hidden bg-amber-50 border border-amber-200 rounded-lg p-3 space-y-2">
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs font-bold text-amber-900">📐 أبعاد الملصق المخصصة (mm)</span>
+                        <span id="custom-fit-info" class="text-[11px] font-bold text-amber-700 bg-amber-100 px-2 py-0.5 rounded">يتسع لـ 4 ملصقات في A4</span>
+                    </div>
+                    <div class="grid grid-cols-2 gap-3">
+                        <div>
+                            <label class="block text-[11px] font-bold text-slate-700 mb-1">العرض (Width - mm)</label>
+                            <input type="number" id="custom-width" value="90" min="25" max="200" step="1" oninput="updateLivePreview()" onchange="updateLivePreview()" class="w-full rounded-md border border-amber-300 bg-white px-2.5 py-1.5 text-xs font-bold text-center focus:ring-2 focus:ring-amber-500 outline-none">
+                        </div>
+                        <div>
+                            <label class="block text-[11px] font-bold text-slate-700 mb-1">الارتفاع (Height - mm)</label>
+                            <input type="number" id="custom-height" value="130" min="25" max="285" step="1" oninput="updateLivePreview()" onchange="updateLivePreview()" class="w-full rounded-md border border-amber-300 bg-white px-2.5 py-1.5 text-xs font-bold text-center focus:ring-2 focus:ring-amber-500 outline-none">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Action Buttons -->
+                <div class="pt-2 flex flex-wrap gap-2">
+                    <button type="button" onclick="addToQueue()" class="flex-1 bg-slate-800 hover:bg-slate-700 text-white font-bold py-2.5 px-4 rounded-lg text-xs sm:text-sm transition flex items-center justify-center gap-2 shadow-sm">
+                        <svg class="w-4 h-4 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path>
+                        </svg>
+                        <span>إضافة إلى قائمة الطباعة المجمعة</span>
+                    </button>
+                    <button type="button" onclick="resetForm()" class="bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold py-2.5 px-3 rounded-lg text-xs transition" title="تفريغ الحقول">
+                        مسح
+                    </button>
+                </div>
+            </div>
+
+            <!-- 3. Print Queue Manager -->
+            <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-4">
+                <div class="flex items-center justify-between mb-2">
+                    <h2 class="font-bold text-slate-800 text-sm flex items-center gap-2">
+                        <span class="w-2 h-5 bg-amber-500 rounded-full inline-block"></span>
+                        قائمة الطباعة المجمعة (<span id="queue-count">0</span>)
+                    </h2>
+                    <button type="button" onclick="clearQueue()" id="clear-queue-btn" class="hidden text-xs text-red-600 hover:underline font-semibold">حذف الكل</button>
+                </div>
+                <p class="text-xs text-slate-500 mb-3">أضف عدة ملصقات مختلفة (مثلاً: الكفاءة المهنية + الترقية في الرتبة + لائحة المتقاعدين) أو سلسلة علب مرقمة لطباعتها معاً.</p>
+                
+                <div id="queue-list" class="space-y-2 max-h-48 overflow-y-auto">
+                    <div class="text-center py-4 bg-slate-50 rounded-lg border border-dashed border-slate-300 text-xs text-slate-400">
+                        القائمة فارغة حالياً. يتم عرض المعاينة المباشرة للملصق الحالي في الورقة.
+                    </div>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- Preview / Print Canvas Area -->
+        <section class="lg:col-span-7 flex flex-col items-center">
+            <div class="no-print w-full flex items-center justify-between mb-3 px-1">
+                <div class="flex items-center gap-2">
+                    <span class="inline-block w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse"></span>
+                    <span class="text-xs sm:text-sm font-bold text-slate-700">معاينة ورقة الطباعة (A4)</span>
+                </div>
+                <span id="mode-badge" class="text-xs bg-slate-200 text-slate-700 font-bold px-2.5 py-1 rounded-full">وضع المعاينة المباشرة</span>
+            </div>
+
+            <!-- Printable A4 Wrapper -->
+            <div id="print-area-wrapper" class="w-full flex justify-center overflow-x-auto pb-8">
+                <!-- A4 Sheet Container -->
+                <div id="a4-sheet" class="print-sheet bg-white shadow-xl border border-slate-300 w-[210mm] min-h-[297mm] p-[8mm] box-border transition-all shrink-0">
+                    <!-- Dynamic Labels Rendered Here -->
+                    <div id="labels-render-container" class="w-full h-full"></div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Full-Screen Print Preview Modal -->
+    <div id="print-preview-modal" class="hidden fixed inset-0 z-50 flex flex-col">
+        <!-- Backdrop -->
+        <div id="print-modal-backdrop" class="fixed inset-0 bg-slate-900/85 backdrop-blur-xs" onclick="closePrintPreview()"></div>
+
+        <!-- Top Modal Toolbar -->
+        <div id="print-modal-toolbar" class="relative z-10 bg-slate-900 text-white border-b border-slate-700 px-4 py-3 shadow-lg">
+            <div class="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-3">
+                <div class="flex items-center gap-3">
+                    <span class="w-9 h-9 rounded-lg bg-emerald-600 flex items-center justify-center text-white font-bold">🖨️</span>
+                    <div>
+                        <h3 class="text-sm sm:text-base font-bold">معاينة ما قبل الطباعة (Print Preview)</h3>
+                        <p id="preview-summary-text" class="text-xs text-slate-300">جاهز للطباعة على ورق A4</p>
+                    </div>
+                </div>
+
+                <!-- Print Options Controls -->
+                <div class="flex flex-wrap items-center gap-3 sm:gap-4 text-xs">
+                    <label class="inline-flex items-center gap-1.5 cursor-pointer bg-slate-800 px-3 py-1.5 rounded-lg border border-slate-700">
+                        <input type="checkbox" id="preview-cut-guides" checked onchange="renderPrintModalPages()" class="rounded text-emerald-500 focus:ring-emerald-500">
+                        <span class="font-semibold">إظهار خطوط القص</span>
+                    </label>
+
+                    <div class="flex items-center gap-1.5 bg-slate-800 px-2.5 py-1 rounded-lg border border-slate-700">
+                        <span class="text-slate-300 font-semibold">الهوامش:</span>
+                        <select id="preview-margin-select" onchange="renderPrintModalPages()" class="bg-slate-900 text-white font-bold rounded px-2 py-0.5 border border-slate-600 outline-none">
+                            <option value="8mm" selected>عادي (8mm)</option>
+                            <option value="4mm">ضيق (4mm)</option>
+                            <option value="12mm">واسع (12mm)</option>
+                        </select>
+                    </div>
+
+                    <button type="button" onclick="executeBrowserPrint()" class="bg-emerald-600 hover:bg-emerald-500 text-white font-bold px-4 py-2 rounded-lg shadow transition flex items-center gap-2">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"></path>
+                        </svg>
+                        <span>تأكيد وبدء الطباعة</span>
+                    </button>
+
+                    <button type="button" onclick="closePrintPreview()" class="bg-slate-700 hover:bg-slate-600 text-white font-semibold px-3.5 py-2 rounded-lg transition">
+                        إغلاق / تعديل
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Scrollable A4 Pages Container -->
+        <div id="print-modal-scroll" class="relative z-10 flex-1 overflow-y-auto p-4 sm:p-8 flex flex-col items-center gap-6">
+            <!-- Rendered A4 pages for preview and actual print -->
+        </div>
+    </div>
+
+    <script>
+        // Pre-configured Moroccan Municipal HR Archive Templates
+        const HR_TEMPLATES = [
+            {
+                id: 'aptitude',
+                label: 'الكفاءة المهنية 2026',
+                title: 'الكفاءة المهنية برسم سنة 2026',
+                year: '2026',
+                box: 'علبة رقم: 01',
+                color: 'emerald',
+                format: 'spine-wide',
+                details: 'ملفات المترشحين • محاضر اللجان الإدارية المتساوية الأعضاء • قرارات التعيين في الدرجة الجديدة'
+            },
+            {
+                id: 'echelon',
+                label: 'الترقية في الرتبة 2026',
+                title: 'الترقية في الرتبة برسم سنة 2026',
+                year: '2026',
+                box: 'علبة رقم: 02',
+                color: 'blue',
+                format: 'spine-wide',
+                details: 'جداول الترقية في الرتبة • قرارات الترقية الفردية والجماعية • البطاقات الفردية للتنقيط'
+            },
+            {
+                id: 'choix',
+                label: 'الترقية بالاختيار 2026',
+                title: 'الترقية بالاختيار برسم سنة 2026',
+                year: '2026',
+                box: 'علبة رقم: 03',
+                color: 'amber',
+                format: 'spine-wide',
+                details: 'لوائح المستوفين للشروط النظامية • محاضر اللجان المختصة • قرارات الترقية بالاختيار'
+            },
+            {
+                id: 'retirees-list',
+                label: 'لائحة المتقاعدين 2026',
+                title: 'لائحة الموظفين المحالين على التقاعد',
+                year: '2026',
+                box: 'ملف التقاعد',
+                color: 'red',
+                format: 'cover-a5',
+                details: '1. السيد: محمد بن أحمد الإدريسي (متصرف من الدرجة الثانية)\n2. السيدة: فاطمة الزهراء العلوي (محرر من الدرجة الأولى)\n3. السيد: عبد القادر التادلي (تقني من الدرجة الأولى)\n4. السيد: الحسن بن مبارك (مساعد تقني من الدرجة الأولى)'
+            },
+            {
+                id: 'retirees-files',
+                label: 'ملفات المتقاعدين (أرشيف)',
+                title: 'أرشيف ملفات الموظفين المتقاعدين',
+                year: '2026',
+                box: 'علبة رقم: 04',
+                color: 'red',
+                format: 'spine-narrow',
+                details: 'قرارات الإحالة على التقاعد لبلوغ حد السن • شهادات إيقاف الراتب • مراسلات الصندوق المغربي للتقاعد (CMR) والنظام الجماعي (RCAR)'
+            },
+            {
+                id: 'leaves',
+                label: 'الرخص والتغيبات 2026',
+                title: 'الرخص الإدارية والمرضية والاستثنائية',
+                year: '2026',
+                box: 'علبة رقم: 05',
+                color: 'slate',
+                format: 'spine-narrow',
+                details: 'مقررات الرخص السنوية • الشواهد الطبية ورخص المرض • رخص الولادة والرضاعة'
+            }
+        ];
+
+        // Color Palette Configuration
+        const COLOR_THEMES = {
+            emerald: {
+                name: 'أخضر ملكي',
+                bg: '#047857',
+                lightBg: '#ecfdf5',
+                border: '#065f46',
+                text: '#064e3b',
+                badgeText: '#ffffff'
+            },
+            blue: {
+                name: 'أزرق رسمي',
+                bg: '#1e40af',
+                lightBg: '#eff6ff',
+                border: '#1e3a8a',
+                text: '#172554',
+                badgeText: '#ffffff'
+            },
+            red: {
+                name: 'أحمر قاني (تقاعد / هام)',
+                bg: '#991b1b',
+                lightBg: '#fef2f2',
+                border: '#7f1d1d',
+                text: '#450a0a',
+                badgeText: '#ffffff'
+            },
+            amber: {
+                name: 'ذهبي / مغربي',
+                bg: '#b45309',
+                lightBg: '#fffbeb',
+                border: '#92400e',
+                text: '#78350f',
+                badgeText: '#ffffff'
+            },
+            teal: {
+                name: 'أخضر تركوازي',
+                bg: '#0f766e',
+                lightBg: '#f0fdfa',
+                border: '#115e59',
+                text: '#134e4a',
+                badgeText: '#ffffff'
+            },
+            purple: {
+                name: 'بنفسجي إداري',
+                bg: '#6b21a8',
+                lightBg: '#faf5ff',
+                border: '#581c87',
+                text: '#3b0764',
+                badgeText: '#ffffff'
+            },
+            slate: {
+                name: 'رمادي فحمي',
+                bg: '#334155',
+                lightBg: '#f8fafc',
+                border: '#1e293b',
+                text: '#0f172a',
+                badgeText: '#ffffff'
+            },
+            black: {
+                name: 'أسود كلاسيكي',
+                bg: '#171717',
+                lightBg: '#f5f5f5',
+                border: '#0a0a0a',
+                text: '#0a0a0a',
+                badgeText: '#ffffff'
+            }
+        };
+
+        // Application State
+        let currentColor = 'emerald';
+        let customHexColor = '#0f766e';
+        let printQueue = [];
+        let uploadedLogoDataUrl = null;
+
+        // Default Moroccan Official Emblem SVG (Fallback if logo.png is missing and no image is uploaded)
+        const DEFAULT_EMBLEM_SVG = `
+            <svg viewBox="0 0 64 64" class="w-full h-full" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="32" cy="32" r="29" stroke="currentColor" stroke-width="3" fill="white"/>
+                <polygon points="32,11 37.5,27.5 55,27.5 40.8,37.8 46.2,54 32,43.8 17.8,54 23.2,37.8 9,27.5 26.5,27.5" stroke="#b91c1c" stroke-width="3" fill="none"/>
+            </svg>
+        `;
+
+        // Generate Dynamic Theme from any Hex Color
+        function buildThemeFromHex(hex) {
+            const cleanHex = hex.replace('#', '');
+            const r = parseInt(cleanHex.substring(0, 2), 16) || 15;
+            const g = parseInt(cleanHex.substring(2, 4), 16) || 118;
+            const b = parseInt(cleanHex.substring(4, 6), 16) || 110;
+
+            const darkR = Math.max(0, Math.floor(r * 0.72));
+            const darkG = Math.max(0, Math.floor(g * 0.72));
+            const darkB = Math.max(0, Math.floor(b * 0.72));
+
+            return {
+                name: `لون مخصص (${hex.toUpperCase()})`,
+                bg: hex,
+                lightBg: `rgba(${r}, ${g}, ${b}, 0.08)`,
+                border: `rgb(${darkR}, ${darkG}, ${darkB})`,
+                text: `rgb(${darkR}, ${darkG}, ${darkB})`,
+                badgeText: '#ffffff'
+            };
+        }
+
+        function resolveTheme(item) {
+            if (item.color === 'custom' && item.customHex) {
+                return buildThemeFromHex(item.customHex);
+            }
+            return COLOR_THEMES[item.color] || COLOR_THEMES.emerald;
+        }
+
+        // Handle Custom Municipality Logo Upload
+        function handleLogoUpload(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+
+            if (!file.type.startsWith('image/')) {
+                showToast('يرجى اختيار ملف صورة صالح (PNG, JPG, SVG)', '⚠️');
+                return;
+            }
+
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                uploadedLogoDataUrl = e.target.result;
+                document.getElementById('remove-logo-btn').classList.remove('hidden');
+                document.getElementById('toggle-logo').checked = true;
+                updateLogoStatusUI(true, file.name);
+                updateLivePreview();
+                showToast('تم تحميل شعار الجماعة وتطبيقه بنجاح');
+            };
+            reader.readAsDataURL(file);
+        }
+
+        // Revert back to local logo.png file
+        function resetToDefaultLogo() {
+            uploadedLogoDataUrl = null;
+            document.getElementById('logo-file-input').value = '';
+            document.getElementById('remove-logo-btn').classList.add('hidden');
+            updateLogoStatusUI(false);
+            updateLivePreview();
+            showToast('تمت العودة إلى الشعار الافتراضي logo.png', '🏛️');
+        }
+
+        function updateLogoStatusUI(isCustom, fileName = '') {
+            const statusEl = document.getElementById('logo-source-status');
+            if (isCustom) {
+                statusEl.innerHTML = `
+                    <span class="truncate">الشعار المحدد: <strong class="text-blue-700">${escapeHtml(fileName)}</strong></span>
+                    <span class="text-[10px] px-1.5 py-0.5 rounded bg-blue-100 text-blue-800 shrink-0">مخصص</span>
+                `;
+            } else {
+                statusEl.innerHTML = `
+                    <span>المصدر الافتراضي: <code class="text-emerald-700 font-bold">logo.png</code> (في مجلد التطبيق)</span>
+                    <span class="text-[10px] px-1.5 py-0.5 rounded bg-slate-100 text-slate-600">تلقائي</span>
+                `;
+            }
+        }
+
+        // Handle fallback if logo.png is not yet placed in the same directory
+        function handleLocalLogoError(imgEl) {
+            const wrapper = imgEl.parentElement;
+            if (wrapper) {
+                const sizePx = imgEl.dataset.size || 42;
+                const color = imgEl.dataset.color || '#047857';
+                wrapper.innerHTML = `<div style="width: ${sizePx}px; height: ${sizePx}px; color: ${color};" class="inline-block shrink-0">${DEFAULT_EMBLEM_SVG}</div>`;
+            }
+        }
+
+        // Feature 3: Batch Auto-Numbering Helpers
+        function toggleBatchOptions() {
+            const isChecked = document.getElementById('toggle-batch-numbering').checked;
+            const panel = document.getElementById('batch-options-panel');
+            if (isChecked) {
+                panel.classList.remove('hidden');
+                updateBatchPreviewText();
+            } else {
+                panel.classList.add('hidden');
+            }
+        }
+
+        function formatBatchBoxLabel(index, totalCount, startNum, pattern) {
+            const currentNum = startNum + index;
+            const endNum = startNum + totalCount - 1;
+            const padLen = Math.max(2, String(endNum).length);
+            const curStr = String(currentNum).padStart(padLen, '0');
+            const totStr = String(endNum).padStart(padLen, '0');
+
+            if (pattern === 'box-simple') {
+                return `علبة رقم: ${curStr}`;
+            } else if (pattern === 'file-of') {
+                return `ملف ${curStr} / ${totStr}`;
+            }
+            return `علبة رقم ${curStr}/${totStr}`;
+        }
+
+        function updateBatchPreviewText() {
+            const startNum = Math.max(1, parseInt(document.getElementById('batch-start').value, 10) || 1);
+            const count = Math.min(100, Math.max(2, parseInt(document.getElementById('batch-count').value, 10) || 5));
+            const pattern = document.getElementById('batch-pattern').value;
+
+            const first = formatBatchBoxLabel(0, count, startNum, pattern);
+            const last = formatBatchBoxLabel(count - 1, count, startNum, pattern);
+            document.getElementById('batch-sample-preview').textContent = `مثال: ${first} ← ${last}`;
+        }
+
+        function generateBatchToQueue() {
+            const startNum = Math.max(1, parseInt(document.getElementById('batch-start').value, 10) || 1);
+            const count = Math.min(100, Math.max(2, parseInt(document.getElementById('batch-count').value, 10) || 5));
+            const pattern = document.getElementById('batch-pattern').value;
+            const baseData = getCurrentFormData();
+
+            for (let i = 0; i < count; i++) {
+                printQueue.push({
+                    ...baseData,
+                    id: Date.now() + i,
+                    box: formatBatchBoxLabel(i, count, startNum, pattern)
+                });
+            }
+
+            persistState();
+            renderQueueList();
+            updateLivePreview();
+            showToast(`تم توليد وإضافة ${count} ملصقات مرقمة تلقائياً إلى القائمة`, '🔢');
+        }
+
+        // Feature 4: Smart Text Auto-Fit & Overflow Calculation
+        function evaluateTextAutoFit(item, metrics) {
+            const rawText = (item.details || '').trim();
+            const colSetting = item.detailsCols || 'auto';
+
+            if (!rawText) {
+                return {
+                    useTwoCols: false,
+                    fontPx: metrics.detailsFontPx,
+                    lineHeight: 1.45,
+                    status: 'ok',
+                    message: 'المساحة مثالية: جاهز لإضافة التفاصيل أو لائحة الأسماء',
+                    badge: 'ملاءمة 100%'
+                };
+            }
+
+            const lines = rawText.split('\n').filter(l => l.trim().length > 0);
+            const lineCount = lines.length;
+            const charCount = rawText.length;
+
+            // Estimate available vertical space for details (mm)
+            const availableHeightMm = Math.max(30, metrics.heightMm * 0.44);
+            const canUseTwoCols = !metrics.isVeryNarrow && metrics.widthMm >= 85;
+
+            let useTwoCols = false;
+            if (colSetting === '2' && !metrics.isVeryNarrow) {
+                useTwoCols = true;
+            } else if (colSetting === 'auto' && canUseTwoCols && (lineCount >= 6 || charCount > 260)) {
+                useTwoCols = true;
+            }
+
+            const effectiveLines = useTwoCols ? Math.ceil(lineCount / 2) : lineCount;
+            const estimatedRequiredMm = effectiveLines * (metrics.detailsFontPx * 0.48) + (charCount / (useTwoCols ? 55 : 35)) * 2.2;
+            const fillRatio = estimatedRequiredMm / availableHeightMm;
+
+            let fontPx = metrics.detailsFontPx;
+            let lineHeight = 1.45;
+            let status = 'ok';
+            let message = 'المساحة مثالية: النص يتناسب بوضوح مع قياس الملصق';
+            let badge = 'ملاءمة 100%';
+
+            if (fillRatio > 1.35) {
+                fontPx = Math.max(7.5, Math.round(metrics.detailsFontPx * 0.76 * 10) / 10);
+                lineHeight = 1.25;
+                status = 'overflow';
+                message = `تنبيه تجاوز السعة (${lineCount} أسطر): يُنصح بتكبير قياس الملصق أو تقسيم القائمة`;
+                badge = 'تجاوز السعة ⚠️';
+            } else if (fillRatio > 0.85 || useTwoCols) {
+                fontPx = Math.max(8.5, Math.round(metrics.detailsFontPx * 0.88 * 10) / 10);
+                lineHeight = 1.32;
+                status = 'adjusted';
+                message = useTwoCols
+                    ? `تم تقسيم القائمة تلقائياً إلى عمودين وتنسيق الخط (${lineCount} أسطر)`
+                    : `تم ضبط حجم خط القائمة تلقائياً لتلائم ارتفاع الملصق (${lineCount} أسطر)`;
+                badge = useTwoCols ? 'عمودان تلقائياً' : 'ضبط تلقائي';
+            }
+
+            return {
+                useTwoCols,
+                fontPx,
+                lineHeight,
+                status,
+                message,
+                badge
+            };
+        }
+
+        function updateTextFitIndicatorUI(fitInfo) {
+            const box = document.getElementById('text-fit-indicator');
+            const msgEl = document.getElementById('text-fit-message');
+            const badgeEl = document.getElementById('text-fit-badge');
+            if (!box || !msgEl || !badgeEl) return;
+
+            msgEl.textContent = (fitInfo.status === 'ok' ? '✅ ' : (fitInfo.status === 'adjusted' ? '⚡ ' : '⚠️ ')) + fitInfo.message;
+            badgeEl.textContent = fitInfo.badge;
+
+            box.className = 'mt-1.5 px-2.5 py-1.5 rounded-lg border text-[11px] font-bold flex items-center justify-between gap-2 transition-colors ';
+            if (fitInfo.status === 'overflow') {
+                box.className += 'bg-red-50 border-red-300 text-red-800';
+            } else if (fitInfo.status === 'adjusted') {
+                box.className += 'bg-amber-50 border-amber-300 text-amber-900';
+            } else {
+                box.className += 'bg-emerald-50 border-emerald-200 text-emerald-800';
+            }
+        }
+
+        // Compute Responsive Dimensions & Typography Scales based on Label Physical Size (mm)
+        function getResponsiveMetrics(format, customWidthMm, customHeightMm, logoSizeOverride) {
+            let widthMm = 95;
+            let heightMm = 275;
+
+            if (format === 'spine-narrow') {
+                widthMm = 65;
+                heightMm = 275;
+            } else if (format === 'spine-wide') {
+                widthMm = 95;
+                heightMm = 275;
+            } else if (format === 'cover-a5') {
+                widthMm = 190;
+                heightMm = 135;
+            } else if (format === 'cover-full') {
+                widthMm = 190;
+                heightMm = 275;
+            } else if (format === 'custom') {
+                widthMm = Math.min(200, Math.max(25, parseInt(customWidthMm, 10) || 90));
+                heightMm = Math.min(285, Math.max(25, parseInt(customHeightMm, 10) || 130));
+            }
+
+            const isVeryNarrow = widthMm <= 52;
+            const isNarrow = widthMm <= 75;
+            const isShort = heightMm <= 95;
+            const isCompact = isNarrow || isShort;
+
+            const sizeSetting = logoSizeOverride || document.getElementById('logo-size').value;
+            const multiplier = sizeSetting === 'sm' ? 0.8 : (sizeSetting === 'lg' ? 1.25 : 1.0);
+
+            const baseDimension = Math.min(widthMm * 0.48, heightMm * 0.24);
+            const logoPx = Math.round(Math.min(72, Math.max(20, baseDimension * 1.15 * multiplier)));
+
+            const headerFontPx = isVeryNarrow ? 9.5 : (widthMm <= 75 ? 11 : (widthMm <= 120 ? 13 : 15));
+            const deptFontPx = isVeryNarrow ? 8.5 : (widthMm <= 75 ? 10 : 11.5);
+            const titleFontPx = isVeryNarrow ? 13 : (widthMm <= 75 ? 16 : (widthMm <= 120 ? 20 : 25));
+            const detailsFontPx = isVeryNarrow ? 9 : (widthMm <= 75 ? 10.5 : 12.5);
+            const paddingPx = isVeryNarrow ? 6 : (isCompact ? 10 : 16);
+
+            return {
+                widthMm,
+                heightMm,
+                isVeryNarrow,
+                isNarrow,
+                isShort,
+                isCompact,
+                logoPx,
+                headerFontPx,
+                deptFontPx,
+                titleFontPx,
+                detailsFontPx,
+                paddingPx
+            };
+        }
+
+        // Get Responsive Logo HTML Block (Uses item's saved logo settings or live settings)
+        function getLogoHtml(item, theme, metrics) {
+            const showLogo = item.showLogo !== undefined ? item.showLogo : document.getElementById('toggle-logo').checked;
+            if (!showLogo) return '';
+
+            const pxSize = metrics.logoPx;
+            const maxW = Math.round(pxSize * 1.65);
+            const imgSrc = item.logoDataUrl !== undefined
+                ? (item.logoDataUrl || 'logo.png')
+                : (uploadedLogoDataUrl ? uploadedLogoDataUrl : 'logo.png');
+
+            return `
+                <div class="inline-flex items-center justify-center shrink-0">
+                    <img src="${imgSrc}" 
+                         alt="شعار الجماعة" 
+                         data-size="${pxSize}" 
+                         data-color="${theme.bg}"
+                         onerror="handleLocalLogoError(this)"
+                         style="height: ${pxSize}px; width: auto; max-width: ${maxW}px; object-fit: contain;" 
+                         class="block mx-auto">
+                </div>
+            `;
+        }
+
+        // Render Responsive Header + Logo + Department Block
+        function buildHeaderBlockHtml(item, theme, metrics) {
+            const headerLines = escapeHtml(item.header).replace(/\n/g, '<br>');
+            const showDept = item.showDepartment !== false && item.department;
+            const logoPos = item.logoPosition || document.getElementById('logo-position').value;
+            const logoHtml = getLogoHtml(item, theme, metrics);
+
+            const deptBadgeHtml = showDept ? `
+                <div class="mt-1 inline-block px-1.5 py-0.5 rounded font-bold leading-tight max-w-full break-words" 
+                     style="font-size: ${metrics.deptFontPx}px; background-color: ${theme.lightBg}; color: ${theme.text}; border: 1px solid ${theme.border}">
+                    ${escapeHtml(item.department)}
+                </div>
+            ` : '';
+
+            const headerTextHtml = `
+                <p class="admin-header-font font-bold text-slate-900 break-words" style="font-size: ${metrics.headerFontPx}px; line-height: 1.3;">
+                    ${headerLines}
+                </p>
+            `;
+
+            if (!logoHtml) {
+                return `
+                    <div class="text-center w-full">
+                        ${headerTextHtml}
+                        ${deptBadgeHtml}
+                    </div>
+                `;
+            }
+
+            if (logoPos === 'side' && !metrics.isNarrow) {
+                return `
+                    <div class="flex items-center justify-between gap-2 text-right w-full">
+                        <div class="flex-1 min-w-0">
+                            ${headerTextHtml}
+                            ${deptBadgeHtml}
+                        </div>
+                        <div class="shrink-0">${logoHtml}</div>
+                    </div>
+                `;
+            }
+
+            return `
+                <div class="flex flex-col items-center text-center w-full">
+                    <div class="mb-1">${logoHtml}</div>
+                    ${headerTextHtml}
+                    ${deptBadgeHtml}
+                </div>
+            `;
+        }
+
+        const STORAGE_KEY = 'ckt_stickers_state_v1';
+        const FORMAT_LABELS = {
+            'spine-wide': 'كعب عريض',
+            'spine-narrow': 'كعب ضيق',
+            'cover-a5': 'واجهة A5',
+            'cover-full': 'واجهة A4',
+            'custom': 'مخصص'
+        };
+
+        function persistState() {
+            try {
+                const payload = {
+                    header: document.getElementById('input-header').value,
+                    department: document.getElementById('input-department').value,
+                    showDepartment: document.getElementById('toggle-department').checked,
+                    showLogo: document.getElementById('toggle-logo').checked,
+                    logoSize: document.getElementById('logo-size').value,
+                    logoPosition: document.getElementById('logo-position').value,
+                    uploadedLogoDataUrl,
+                    printQueue
+                };
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
+            } catch (e) {
+                // Ignore quota errors (e.g., very large uploaded image)
+            }
+        }
+
+        function restoreState() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                if (!raw) return;
+                const saved = JSON.parse(raw);
+                if (saved.header) document.getElementById('input-header').value = saved.header;
+                if (saved.department !== undefined) document.getElementById('input-department').value = saved.department;
+                if (saved.showDepartment !== undefined) document.getElementById('toggle-department').checked = saved.showDepartment;
+                if (saved.showLogo !== undefined) document.getElementById('toggle-logo').checked = saved.showLogo;
+                if (saved.logoSize) document.getElementById('logo-size').value = saved.logoSize;
+                if (saved.logoPosition) document.getElementById('logo-position').value = saved.logoPosition;
+                if (saved.uploadedLogoDataUrl) {
+                    uploadedLogoDataUrl = saved.uploadedLogoDataUrl;
+                    document.getElementById('remove-logo-btn').classList.remove('hidden');
+                    updateLogoStatusUI(true, 'شعار محفوظ محلياً');
+                }
+                if (Array.isArray(saved.printQueue)) {
+                    printQueue = saved.printQueue;
+                }
+            } catch (e) {
+                // Ignore corrupt storage
+            }
+        }
+
+        // Initialize UI on Load
+        document.addEventListener('DOMContentLoaded', () => {
+            restoreState();
+            renderTemplateButtons();
+            renderQueueList();
+            updateLayoutMode();
+        });
+
+        // Ensure Ctrl+P always renders clean paginated pages without duplicating workspace
+        window.addEventListener('beforeprint', () => {
+            renderPrintModalPages();
+        });
+
+        // Render Quick Template Buttons
+        function renderTemplateButtons() {
+            const container = document.getElementById('templates-container');
+            container.innerHTML = HR_TEMPLATES.map(tpl => {
+                const theme = COLOR_THEMES[tpl.color];
+                return `
+                    <button type="button" onclick="applyTemplate('${tpl.id}')" 
+                        class="text-right p-2.5 rounded-lg border border-slate-200 hover:border-slate-400 bg-slate-50 hover:bg-white transition flex items-center gap-2.5 group shadow-2xs">
+                        <span class="w-3 h-3 rounded-full shrink-0" style="background-color: ${theme.bg}"></span>
+                        <span class="text-xs font-bold text-slate-700 group-hover:text-slate-950 truncate">${tpl.label}</span>
+                    </button>
+                `;
+            }).join('');
+        }
+
+        // Apply Selected Template
+        function applyTemplate(templateId) {
+            const tpl = HR_TEMPLATES.find(t => t.id === templateId);
+            if (!tpl) return;
+
+            document.getElementById('input-title').value = tpl.title;
+            document.getElementById('input-year').value = tpl.year;
+            document.getElementById('input-box').value = tpl.box;
+            document.getElementById('input-details').value = tpl.details;
+            document.getElementById('input-format').value = tpl.format;
+            selectColor(tpl.color);
+
+            updateLayoutMode();
+            showToast(`تم تطبيق نموذج: ${tpl.label}`);
+        }
+
+        // Insert Sample Retirees List
+        function insertSampleRetirees() {
+            document.getElementById('input-title').value = 'لائحة الموظفين المحالين على التقاعد برسم سنة 2026';
+            document.getElementById('input-details').value = 
+`1. السيد: محمد بن أحمد الإدريسي - متصرف من الدرجة الثانية (31/12/2026)
+2. السيدة: فاطمة الزهراء العلوي - محرر من الدرجة الأولى (31/12/2026)
+3. السيد: عبد القادر التادلي - تقني من الدرجة الأولى (31/12/2026)
+4. السيد: الحسن بن مبارك - مساعد تقني من الدرجة الأولى (31/12/2026)
+5. السيدة: خديجة المنصوري - مساعد إداري من الدرجة الأولى (31/12/2026)
+6. السيد: عمر السوسي - متصرف من الدرجة الثالثة (31/12/2026)
+7. السيدة: نادية التازي - محرر من الدرجة الثانية (31/12/2026)
+8. السيد: يوسف المراكشي - تقني من الدرجة الثانية (31/12/2026)`;
+            selectColor('red');
+            document.getElementById('input-format').value = 'cover-a5';
+            updateLayoutMode();
+            showToast('تم إدراج نموذج لائحة المتقاعدين');
+        }
+
+        // Select Color Coding
+        function selectColor(colorKey) {
+            currentColor = colorKey;
+            document.querySelectorAll('.color-btn').forEach(btn => {
+                btn.classList.remove('ring-emerald-700');
+                if (btn.dataset.color === colorKey) {
+                    btn.classList.remove('opacity-70', 'opacity-75');
+                    btn.classList.add('ring-2', 'ring-offset-2', 'opacity-100');
+                    btn.style.setProperty('--tw-ring-color', COLOR_THEMES[colorKey].bg);
+                } else {
+                    btn.classList.remove('ring-2', 'ring-offset-2', 'opacity-100');
+                    btn.classList.add('opacity-75');
+                    btn.style.removeProperty('--tw-ring-color');
+                }
+            });
+            const nameEl = document.getElementById('active-color-name');
+            if (nameEl && COLOR_THEMES[colorKey]) {
+                nameEl.textContent = COLOR_THEMES[colorKey].name;
+                nameEl.style.color = COLOR_THEMES[colorKey].bg;
+            }
+            updateLivePreview();
+        }
+
+        // Select Custom Hex Color
+        function selectCustomColor(hexValue) {
+            customHexColor = hexValue;
+            currentColor = 'custom';
+            document.querySelectorAll('.color-btn').forEach(btn => {
+                btn.classList.remove('ring-2', 'ring-offset-2', 'opacity-100', 'ring-emerald-700');
+                btn.classList.add('opacity-75');
+                btn.style.removeProperty('--tw-ring-color');
+            });
+            const nameEl = document.getElementById('active-color-name');
+            if (nameEl) {
+                nameEl.textContent = `لون مخصص (${hexValue.toUpperCase()})`;
+                nameEl.style.color = hexValue;
+            }
+            updateLivePreview();
+        }
+
+        // Get Current Form Data
+        function getCurrentFormData() {
+            return {
+                id: Date.now() + Math.floor(Math.random() * 1000),
+                header: document.getElementById('input-header').value.trim(),
+                department: document.getElementById('input-department').value.trim(),
+                showDepartment: document.getElementById('toggle-department').checked,
+                showLogo: document.getElementById('toggle-logo').checked,
+                logoSize: document.getElementById('logo-size').value,
+                logoPosition: document.getElementById('logo-position').value,
+                logoDataUrl: uploadedLogoDataUrl,
+                title: document.getElementById('input-title').value.trim() || 'عنوان الملف الإداري',
+                year: document.getElementById('input-year').value.trim(),
+                box: document.getElementById('input-box').value.trim(),
+                details: document.getElementById('input-details').value.trim(),
+                detailsCols: document.getElementById('details-columns').value,
+                color: currentColor,
+                customHex: customHexColor,
+                format: document.getElementById('input-format').value,
+                customWidth: parseInt(document.getElementById('custom-width').value, 10) || 90,
+                customHeight: parseInt(document.getElementById('custom-height').value, 10) || 130
+            };
+        }
+
+        // Add Current Label to Print Queue
+        function addToQueue() {
+            const item = getCurrentFormData();
+            printQueue.push(item);
+            persistState();
+            renderQueueList();
+            updateLivePreview();
+            showToast('تمت إضافة الملصق إلى قائمة الطباعة المجمعة');
+        }
+
+        // Duplicate Queue Item
+        function duplicateQueueItem(index) {
+            const original = printQueue[index];
+            if (!original) return;
+            printQueue.splice(index + 1, 0, { ...original, id: Date.now() + Math.floor(Math.random() * 1000) });
+            persistState();
+            renderQueueList();
+            updateLivePreview();
+            showToast('تم تكرار الملصق في القائمة', '📄');
+        }
+
+        // Load Queue Item Back into Form for Editing
+        function editQueueItem(index) {
+            const item = printQueue[index];
+            if (!item) return;
+            document.getElementById('input-header').value = item.header || '';
+            document.getElementById('input-department').value = item.department || '';
+            document.getElementById('toggle-department').checked = item.showDepartment !== false;
+            document.getElementById('toggle-logo').checked = item.showLogo !== false;
+            if (item.logoSize) document.getElementById('logo-size').value = item.logoSize;
+            if (item.logoPosition) document.getElementById('logo-position').value = item.logoPosition;
+            document.getElementById('input-title').value = item.title || '';
+            document.getElementById('input-year').value = item.year || '';
+            document.getElementById('input-box').value = item.box || '';
+            document.getElementById('input-details').value = item.details || '';
+            document.getElementById('details-columns').value = item.detailsCols || 'auto';
+            document.getElementById('input-format').value = item.format || 'spine-wide';
+            if (item.customWidth) document.getElementById('custom-width').value = item.customWidth;
+            if (item.customHeight) document.getElementById('custom-height').value = item.customHeight;
+            if (item.color === 'custom' && item.customHex) {
+                document.getElementById('custom-color-input').value = item.customHex;
+                selectCustomColor(item.customHex);
+            } else {
+                selectColor(item.color || 'emerald');
+            }
+            printQueue.splice(index, 1);
+            persistState();
+            renderQueueList();
+            updateLayoutMode();
+            showToast('تم تحميل الملصق للتعديل — أضفه مجدداً بعد الحفظ', '✏️');
+        }
+
+        // Remove Item from Queue
+        function removeFromQueue(index) {
+            printQueue.splice(index, 1);
+            persistState();
+            renderQueueList();
+            updateLivePreview();
+            showToast('تم حذف الملصق من القائمة', '🗑️');
+        }
+
+        // Clear Entire Queue
+        function clearQueue() {
+            printQueue = [];
+            persistState();
+            renderQueueList();
+            updateLivePreview();
+            showToast('تم تفريغ قائمة الطباعة', '🧹');
+        }
+
+        // Render Queue Sidebar List
+        function renderQueueList() {
+            const listEl = document.getElementById('queue-list');
+            const countEl = document.getElementById('queue-count');
+            const clearBtn = document.getElementById('clear-queue-btn');
+            const modeBadge = document.getElementById('mode-badge');
+
+            countEl.textContent = printQueue.length;
+
+            if (printQueue.length === 0) {
+                clearBtn.classList.add('hidden');
+                modeBadge.textContent = 'وضع المعاينة المباشرة';
+                modeBadge.className = 'text-xs bg-slate-200 text-slate-700 font-bold px-2.5 py-1 rounded-full';
+                listEl.innerHTML = `
+                    <div class="text-center py-4 bg-slate-50 rounded-lg border border-dashed border-slate-300 text-xs text-slate-400">
+                        القائمة فارغة حالياً. يتم عرض المعاينة المباشرة للملصق الحالي في الورقة.
+                    </div>
+                `;
+                return;
+            }
+
+            clearBtn.classList.remove('hidden');
+            modeBadge.textContent = `وضع الطباعة المجمعة (${printQueue.length} ملصقات)`;
+            modeBadge.className = 'text-xs bg-emerald-100 text-emerald-800 font-bold px-2.5 py-1 rounded-full';
+
+            listEl.innerHTML = printQueue.map((item, idx) => {
+                const theme = resolveTheme(item);
+                const fmtLabel = item.format === 'custom'
+                    ? `${item.customWidth}×${item.customHeight}mm`
+                    : (FORMAT_LABELS[item.format] || item.format);
+                return `
+                    <div class="flex items-center justify-between gap-2 p-2.5 rounded-lg border border-slate-200 bg-slate-50 text-xs">
+                        <div class="flex items-center gap-2 min-w-0">
+                            <span class="w-3 h-3 rounded-full shrink-0" style="background-color: ${theme.bg}"></span>
+                            <div class="truncate">
+                                <p class="font-bold text-slate-800 truncate">${escapeHtml(item.title)}</p>
+                                <p class="text-[11px] text-slate-500">${escapeHtml(item.box)} • ${escapeHtml(item.year)} • <span class="font-semibold text-slate-700">${escapeHtml(fmtLabel)}</span></p>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-1 shrink-0">
+                            <button type="button" onclick="editQueueItem(${idx})" class="text-blue-600 hover:bg-blue-50 p-1 rounded transition" title="تعديل">✏️</button>
+                            <button type="button" onclick="duplicateQueueItem(${idx})" class="text-slate-600 hover:bg-slate-200 p-1 rounded transition" title="تكرار">📄</button>
+                            <button type="button" onclick="removeFromQueue(${idx})" class="text-red-500 hover:bg-red-50 p-1 rounded transition" title="إزالة">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        // Update Layout Mode
+        function updateLayoutMode() {
+            const format = document.getElementById('input-format').value;
+            const customPanel = document.getElementById('custom-dimensions-panel');
+            if (format === 'custom') {
+                customPanel.classList.remove('hidden');
+            } else {
+                customPanel.classList.add('hidden');
+            }
+            updateLivePreview();
+        }
+
+        // Calculate how many custom labels fit on an A4 sheet based on active margin
+        function calculateCustomFit(wMm, hMm, marginMm = 8) {
+            const printableW = Math.max(40, 210 - marginMm * 2);
+            const printableH = Math.max(40, 297 - marginMm * 2);
+            const cols = Math.max(1, Math.floor((printableW + 4) / (wMm + 4)));
+            const rows = Math.max(1, Math.floor((printableH + 4) / (hMm + 4)));
+            return { cols, rows, perPage: cols * rows };
+        }
+
+        function getFormatGroupKey(item) {
+            if (item.format === 'custom') {
+                return `custom:${item.customWidth || 90}x${item.customHeight || 130}`;
+            }
+            return item.format || 'spine-wide';
+        }
+
+        function getLayoutConfigForFormat(item, marginMm = 8) {
+            const format = item.format || 'spine-wide';
+            if (format === 'custom') {
+                const w = Math.min(200, Math.max(25, parseInt(item.customWidth, 10) || 90));
+                const h = Math.min(285, Math.max(25, parseInt(item.customHeight, 10) || 130));
+                return {
+                    perPage: calculateCustomFit(w, h, marginMm).perPage,
+                    gridClass: 'flex flex-wrap justify-center items-start gap-3',
+                    formatLabel: `${w}×${h}mm`
+                };
+            }
+            if (format === 'spine-narrow') {
+                return { perPage: 3, gridClass: 'grid gap-3 grid-cols-3', formatLabel: FORMAT_LABELS[format] };
+            }
+            if (format === 'spine-wide') {
+                return { perPage: 2, gridClass: 'grid gap-3 grid-cols-2', formatLabel: FORMAT_LABELS[format] };
+            }
+            if (format === 'cover-a5') {
+                return { perPage: 2, gridClass: 'grid gap-3 grid-cols-1', formatLabel: FORMAT_LABELS[format] };
+            }
+            return { perPage: 1, gridClass: 'grid gap-3 grid-cols-1', formatLabel: FORMAT_LABELS['cover-full'] };
+        }
+
+        // Paginate items while preserving each item's own format
+        function paginateItemsByFormat(items, marginMm = 8) {
+            const groups = [];
+            const groupMap = new Map();
+            items.forEach(item => {
+                const key = getFormatGroupKey(item);
+                if (!groupMap.has(key)) {
+                    const grp = { key, sample: item, items: [] };
+                    groupMap.set(key, grp);
+                    groups.push(grp);
+                }
+                groupMap.get(key).items.push(item);
+            });
+
+            const pages = [];
+            groups.forEach(grp => {
+                const cfg = getLayoutConfigForFormat(grp.sample, marginMm);
+                for (let i = 0; i < grp.items.length; i += cfg.perPage) {
+                    pages.push({
+                        items: grp.items.slice(i, i + cfg.perPage),
+                        gridClass: cfg.gridClass,
+                        formatLabel: cfg.formatLabel
+                    });
+                }
+            });
+            return pages;
+        }
+
+        // Measure actual DOM overflow on rendered live preview and refine font/indicator
+        function verifyRealDomOverflow(container, fallbackFit) {
+            const detailBox = container.querySelector('[data-details-box="true"]');
+            if (!detailBox) return;
+
+            let currentPx = parseFloat(detailBox.style.fontSize) || fallbackFit.fontPx;
+            let shrunk = false;
+            while (detailBox.scrollHeight > detailBox.clientHeight + 2 && currentPx > 7.5) {
+                currentPx = Math.round((currentPx - 0.5) * 10) / 10;
+                detailBox.style.fontSize = `${currentPx}px`;
+                detailBox.style.lineHeight = '1.25';
+                shrunk = true;
+            }
+
+            if (detailBox.scrollHeight > detailBox.clientHeight + 2) {
+                updateTextFitIndicatorUI({
+                    status: 'overflow',
+                    message: 'تنبيه فعلي: النص يتجاوز حدود صندوق التفاصيل في المعاينة — يُنصح بتكبير الملصق أو تقسيم اللائحة',
+                    badge: 'تجاوز فعلي ⚠️'
+                });
+            } else if (shrunk && fallbackFit.status === 'ok') {
+                updateTextFitIndicatorUI({
+                    status: 'adjusted',
+                    message: `تم تقليص حجم الخط تلقائياً إلى ${currentPx}px لمنع قصّ النص`,
+                    badge: 'ضبط فعلي'
+                });
+            }
+        }
+
+        // Render A4 Sheet Preview (Either Live Single Label or Queued Labels)
+        function updateLivePreview() {
+            const container = document.getElementById('labels-render-container');
+            const selectedFormat = document.getElementById('input-format').value;
+            const currentItem = getCurrentFormData();
+            persistState();
+
+            if (selectedFormat === 'custom') {
+                const w = Math.min(200, Math.max(25, parseInt(document.getElementById('custom-width').value, 10) || 90));
+                const h = Math.min(285, Math.max(25, parseInt(document.getElementById('custom-height').value, 10) || 130));
+                const fit = calculateCustomFit(w, h, 8);
+                document.getElementById('custom-fit-info').textContent = `يتسع لـ ${fit.perPage} ملصقات في A4 (${fit.cols}×${fit.rows})`;
+            }
+
+            // Update live text-fit indicator for the current active form
+            const currentMetrics = getResponsiveMetrics(selectedFormat, currentItem.customWidth, currentItem.customHeight, currentItem.logoSize);
+            const currentFit = evaluateTextAutoFit(currentItem, currentMetrics);
+            updateTextFitIndicatorUI(currentFit);
+
+            // Render either live single item or format-grouped queue sheets
+            const itemsToRender = printQueue.length > 0 ? printQueue : [currentItem];
+            const pages = paginateItemsByFormat(itemsToRender, 8);
+            const firstPage = pages[0];
+
+            if (pages.length === 1) {
+                container.className = firstPage.gridClass;
+                container.innerHTML = firstPage.items.map(item => buildLabelHTML(item)).join('');
+            } else {
+                container.className = 'space-y-6';
+                container.innerHTML = pages.map((page, idx) => `
+                    <div>
+                        <div class="text-[11px] font-bold text-slate-400 mb-2 border-b border-slate-200 pb-1">
+                            ورقة ${idx + 1} من ${pages.length} • ${escapeHtml(page.formatLabel)}
+                        </div>
+                        <div class="${page.gridClass}">
+                            ${page.items.map(item => buildLabelHTML(item)).join('')}
+                        </div>
+                    </div>
+                `).join('');
+            }
+
+            if (printQueue.length === 0) {
+                verifyRealDomOverflow(container, currentFit);
+            }
+        }
+
+        // Build Individual Label HTML Card with Full Responsive Scaling & Auto-Fit
+        function buildLabelHTML(item, overrideFormat) {
+            const format = overrideFormat || item.format || 'spine-wide';
+            const theme = resolveTheme(item);
+            const metrics = getResponsiveMetrics(format, item.customWidth, item.customHeight, item.logoSize);
+            const textFit = evaluateTextAutoFit(item, metrics);
+            const headerHtml = buildHeaderBlockHtml(item, theme, metrics);
+            const detailsLines = escapeHtml(item.details).replace(/\n/g, '<br>');
+            const colsClass = textFit.useTwoCols ? 'columns-2 gap-4' : '';
+            const deptBannerText = (item.showDepartment !== false && item.department) ? item.department : 'مصلحة الموارد البشرية';
+            const fullHeightStyle = 'height: calc(297mm - (2 * var(--print-margin, 8mm)) - 6mm);';
+            const halfHeightStyle = 'height: calc((297mm - (2 * var(--print-margin, 8mm)) - 14mm) / 2);';
+
+            // 0. Custom Dimensions Label (قياس مخصص بالمليمتر مع تجاوب كامل)
+            if (format === 'custom') {
+                const w = metrics.widthMm;
+                const h = metrics.heightMm;
+
+                return `
+                    <div class="cut-guide p-0.5 bg-white shrink-0 relative group" style="width: ${w}mm; height: ${h}mm;">
+                        <div class="no-print absolute -top-5 right-0 bg-amber-600 text-white text-[10px] font-bold px-1.5 py-0.5 rounded-t shadow-xs">
+                            ${w}mm × ${h}mm
+                        </div>
+                        <div class="moroccan-frame w-full h-full flex flex-col justify-between text-center bg-white overflow-hidden" style="padding: ${metrics.paddingPx}px;">
+                            <div class="border-b pb-1" style="border-color: ${theme.border}">
+                                ${headerHtml}
+                            </div>
+
+                            ${!metrics.isShort ? `
+                                <div class="my-1 py-0.5 px-1.5 text-white font-bold rounded-xs truncate" style="font-size: ${metrics.deptFontPx}px; background-color: ${theme.bg}">
+                                    ${escapeHtml(deptBannerText)}
+                                </div>
+                            ` : ''}
+
+                            <div class="flex-1 flex flex-col justify-center items-center py-1 px-0.5 overflow-hidden">
+                                <h3 class="font-extrabold leading-snug text-slate-950 break-words w-full" style="font-size: ${metrics.titleFontPx}px;">
+                                    ${escapeHtml(item.title)}
+                                </h3>
+                                ${item.details ? `
+                                    <div data-details-box="true" class="mt-1 pt-1 border-t border-dashed border-slate-300 text-slate-800 text-right w-full overflow-hidden ${colsClass}" style="font-size: ${textFit.fontPx}px; line-height: ${textFit.lineHeight};">
+                                        ${detailsLines}
+                                    </div>
+                                ` : ''}
+                            </div>
+
+                            <div class="mt-auto pt-1 border-t flex items-center justify-between gap-1" style="border-color: ${theme.border}">
+                                ${item.year ? `
+                                    <div class="flex-1 py-0.5 px-1 rounded font-extrabold" style="font-size: ${Math.max(10, metrics.detailsFontPx + 1)}px; background-color: ${theme.lightBg}; color: ${theme.text}; border: 1px solid ${theme.border}">
+                                        ${escapeHtml(item.year)}
+                                    </div>
+                                ` : ''}
+                                ${item.box ? `
+                                    <div class="flex-1 bg-slate-900 text-white font-bold py-0.5 px-1 rounded-xs truncate" style="font-size: ${Math.max(9, metrics.detailsFontPx)}px;">
+                                        ${escapeHtml(item.box)}
+                                    </div>
+                                ` : ''}
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }
+
+            // 1. Narrow Chrono Spine Label (كعب كرونو ضيق - 3 في الصفحة)
+            if (format === 'spine-narrow') {
+                return `
+                    <div class="cut-guide p-1 flex flex-col justify-between bg-white">
+                        <div class="moroccan-frame flex flex-col justify-between p-3 text-center bg-white overflow-hidden" style="${fullHeightStyle}">
+                            <div class="border-b-2 pb-2" style="border-color: ${theme.border}">
+                                ${headerHtml}
+                            </div>
+
+                            <div class="my-1.5 py-1 px-1.5 text-white font-bold text-[11px] rounded-xs truncate" style="background-color: ${theme.bg}">
+                                أرشيف ${escapeHtml(deptBannerText)}
+                            </div>
+
+                            <div class="flex-1 flex flex-col justify-center items-center py-2 px-1 overflow-hidden min-h-0">
+                                <h3 class="text-base font-extrabold leading-relaxed text-slate-900 break-words w-full shrink-0">
+                                    ${escapeHtml(item.title)}
+                                </h3>
+                                ${item.details ? `
+                                    <div data-details-box="true" class="mt-2.5 pt-2 border-t border-dashed border-slate-300 text-slate-700 text-right w-full overflow-hidden flex-1 min-h-0" style="font-size: ${textFit.fontPx}px; line-height: ${textFit.lineHeight};">
+                                        ${detailsLines}
+                                    </div>
+                                ` : ''}
+                            </div>
+
+                            <div class="mt-auto pt-2 border-t-2 space-y-1.5 shrink-0" style="border-color: ${theme.border}">
+                                ${item.year ? `
+                                    <div class="py-1 px-2 rounded font-extrabold text-lg tracking-wider" style="background-color: ${theme.lightBg}; color: ${theme.text}; border: 1px solid ${theme.border}">
+                                        ${escapeHtml(item.year)}
+                                    </div>
+                                ` : ''}
+                                ${item.box ? `
+                                    <div class="bg-slate-900 text-white text-xs font-bold py-1.5 px-2 rounded-xs">
+                                        ${escapeHtml(item.box)}
+                                    </div>
+                                ` : ''}
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }
+
+            // 2. Wide Archive Box Spine Label (كعب علبة أرشيف عريض - 2 في الصفحة)
+            if (format === 'spine-wide') {
+                return `
+                    <div class="cut-guide p-1 flex flex-col bg-white">
+                        <div class="moroccan-frame flex flex-col justify-between p-5 text-center bg-white overflow-hidden" style="${fullHeightStyle}">
+                            <div class="border-b-2 pb-3" style="border-color: ${theme.border}">
+                                ${headerHtml}
+                            </div>
+
+                            <div class="my-3 py-2 px-3 text-white font-bold text-sm tracking-wide shadow-2xs shrink-0" style="background-color: ${theme.bg}">
+                                ${escapeHtml(deptBannerText)} • سجل الأرشيف الإداري
+                            </div>
+
+                            <div class="flex-1 flex flex-col justify-center items-center py-4 px-2 overflow-hidden min-h-0">
+                                <h3 class="text-2xl font-extrabold leading-snug text-slate-950 mb-4 shrink-0">
+                                    ${escapeHtml(item.title)}
+                                </h3>
+                                ${item.details ? `
+                                    <div data-details-box="true" class="w-full p-3 rounded-lg text-slate-800 text-right border overflow-hidden min-h-0" style="background-color: ${theme.lightBg}; border-color: ${theme.border}; font-size: ${textFit.fontPx}px; line-height: ${textFit.lineHeight};">
+                                        <div class="font-bold mb-1 underline" style="color: ${theme.text}">محتويات الملف / التفاصيل:</div>
+                                        <div class="${colsClass}">${detailsLines}</div>
+                                    </div>
+                                ` : ''}
+                            </div>
+
+                            <div class="mt-auto pt-3 border-t-2 grid grid-cols-2 gap-3 items-center shrink-0" style="border-color: ${theme.border}">
+                                <div class="py-2 px-3 rounded font-extrabold text-xl" style="background-color: ${theme.lightBg}; color: ${theme.text}; border: 1.5px solid ${theme.border}">
+                                    سنة: ${escapeHtml(item.year || '----')}
+                                </div>
+                                <div class="bg-slate-900 text-white font-bold text-base py-2.5 px-3 rounded">
+                                    ${escapeHtml(item.box || 'ملف إداري')}
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }
+
+            // 3. Folder Cover Sticker A5 (نصف صفحة A4 - مثالي للائحة المتقاعدين أو واجهة الملف)
+            if (format === 'cover-a5') {
+                return `
+                    <div class="cut-guide p-1.5 bg-white">
+                        <div class="moroccan-frame flex flex-col justify-between p-4 bg-white overflow-hidden" style="${halfHeightStyle}">
+                            <div class="flex items-start justify-between gap-4 border-b-2 pb-2 shrink-0" style="border-color: ${theme.border}">
+                                <div class="flex-1">${headerHtml}</div>
+                                <div class="text-left shrink-0 space-y-1">
+                                    ${item.box ? `<div class="bg-slate-900 text-white text-xs font-bold px-3 py-1 rounded">${escapeHtml(item.box)}</div>` : ''}
+                                    ${item.year ? `<div class="text-xs font-extrabold px-3 py-1 rounded text-center" style="background-color: ${theme.lightBg}; color: ${theme.text}; border: 1px solid ${theme.border}">برسم سنة ${escapeHtml(item.year)}</div>` : ''}
+                                </div>
+                            </div>
+
+                            <div class="my-2 py-1.5 px-4 text-center rounded shrink-0" style="background-color: ${theme.bg}; color: #ffffff">
+                                <h3 class="text-lg font-extrabold leading-snug">${escapeHtml(item.title)}</h3>
+                            </div>
+
+                            <div class="flex-1 py-1 overflow-hidden min-h-0 flex">
+                                ${item.details ? `
+                                    <div data-details-box="true" class="w-full h-full p-2.5 rounded-lg border text-slate-900 text-right font-semibold overflow-hidden ${colsClass}" style="background-color: ${theme.lightBg}; border-color: ${theme.border}; font-size: ${textFit.fontPx}px; line-height: ${textFit.lineHeight};">
+                                        ${detailsLines}
+                                    </div>
+                                ` : `
+                                    <div class="w-full h-full border border-dashed border-slate-300 rounded flex items-center justify-center text-xs text-slate-400">
+                                        مساحة مخصصة للملاحظات أو لائحة الأسماء
+                                    </div>
+                                `}
+                            </div>
+
+                            <div class="mt-2 pt-1.5 border-t border-slate-300 flex items-center justify-between text-[11px] text-slate-600 font-semibold shrink-0">
+                                <span>${escapeHtml(deptBannerText)} - قسم الأرشيف والتوثيق</span>
+                                <span>المرجع الإداري: RH-${escapeHtml(item.year || '2026')}</span>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }
+
+            // 4. Full A4 Cover Page (ملصق واجهة ملف كامل A4)
+            return `
+                <div class="cut-guide p-1.5 bg-white">
+                    <div class="moroccan-frame flex flex-col justify-between p-8 bg-white overflow-hidden" style="${fullHeightStyle}">
+                        <div class="flex items-start justify-between gap-4 border-b-2 pb-4 shrink-0" style="border-color: ${theme.border}">
+                            <div class="flex-1">${headerHtml}</div>
+                            <div class="text-center shrink-0 space-y-1.5">
+                                <div class="px-4 py-1.5 rounded text-white font-bold text-sm" style="background-color: ${theme.bg}">
+                                    ${escapeHtml(deptBannerText)}
+                                </div>
+                                ${item.box ? `<div class="bg-slate-900 text-white text-sm font-bold px-4 py-1 rounded">${escapeHtml(item.box)}</div>` : ''}
+                            </div>
+                        </div>
+
+                        <div class="my-6 text-center py-6 px-4 rounded-xl border-2 shrink-0" style="background-color: ${theme.lightBg}; border-color: ${theme.border}">
+                            <span class="inline-block text-xs font-bold px-3 py-1 rounded-full text-white mb-3" style="background-color: ${theme.bg}">ملف إداري رسمي</span>
+                            <h3 class="text-3xl font-extrabold text-slate-950 leading-normal mb-2">${escapeHtml(item.title)}</h3>
+                            ${item.year ? `<p class="text-xl font-extrabold mt-2" style="color: ${theme.text}">برسم سنة: ${escapeHtml(item.year)}</p>` : ''}
+                        </div>
+
+                        <div class="flex-1 flex flex-col overflow-hidden min-h-0">
+                            ${item.details ? `
+                                <div data-details-box="true" class="flex-1 p-5 rounded-xl border border-slate-300 bg-slate-50/60 text-slate-900 text-right font-semibold overflow-hidden" style="font-size: ${Math.max(13, textFit.fontPx + 2)}px; line-height: ${textFit.lineHeight};">
+                                    <div class="text-sm font-extrabold mb-3 pb-1.5 border-b border-slate-300" style="color: ${theme.text}">اللائحة الاسمية / محتويات الملف:</div>
+                                    <div class="${colsClass}">${detailsLines}</div>
+                                </div>
+                            ` : ''}
+                        </div>
+
+                        <div class="mt-6 pt-3 border-t-2 flex items-center justify-between text-xs font-bold text-slate-700 shrink-0" style="border-color: ${theme.border}">
+                            <span>الجماعات الترابية • ${escapeHtml(deptBannerText)}</span>
+                            <span>تاريخ الترتيب: ${escapeHtml(item.year || '2026')}</span>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        // Reset Form Fields
+        function resetForm() {
+            document.getElementById('input-title').value = '';
+            document.getElementById('input-details').value = '';
+            document.getElementById('input-box').value = 'علبة رقم: 01';
+            updateLivePreview();
+            showToast('تم تفريغ الحقول');
+        }
+
+        // Open Print Preview Modal
+        function openPrintPreview() {
+            const modal = document.getElementById('print-preview-modal');
+            modal.classList.remove('hidden');
+            document.body.classList.add('overflow-hidden');
+            renderPrintModalPages();
+        }
+
+        // Close Print Preview Modal
+        function closePrintPreview() {
+            const modal = document.getElementById('print-preview-modal');
+            modal.classList.add('hidden');
+            document.body.classList.remove('overflow-hidden');
+        }
+
+        // Render Paginated A4 Sheets inside Print Preview Modal (Preserving Each Item's Own Format)
+        function renderPrintModalPages() {
+            const scrollContainer = document.getElementById('print-modal-scroll');
+            const showGuides = document.getElementById('preview-cut-guides').checked;
+            const marginVal = document.getElementById('preview-margin-select').value;
+            const marginMm = parseInt(marginVal, 10) || 8;
+
+            document.documentElement.style.setProperty('--print-margin', marginVal);
+
+            const items = printQueue.length > 0 ? printQueue : [getCurrentFormData()];
+            const pages = paginateItemsByFormat(items, marginMm);
+
+            document.getElementById('preview-summary-text').textContent =
+                `عدد الملصقات: ${items.length} • عدد أوراق الطباعة (A4): ${pages.length}`;
+
+            const guidesClass = showGuides ? 'show-cut-guides' : 'hide-cut-guides';
+
+            scrollContainer.innerHTML = pages.map((page, pageIdx) => {
+                const labelsHtml = page.items.map(item => buildLabelHTML(item)).join('');
+                return `
+                    <div class="a4-page-wrapper w-full flex flex-col items-center">
+                        <div class="no-print text-xs font-bold text-slate-300 mb-1.5">
+                            صفحة ${pageIdx + 1} من ${pages.length} (A4 • ${escapeHtml(page.formatLabel)})
+                        </div>
+                        <div class="a4-preview-page ${guidesClass} bg-white shadow-2xl border border-slate-400 w-[210mm] h-[297mm] box-border overflow-hidden" style="--print-margin: ${marginVal}; padding: ${marginVal};">
+                            <div class="${page.gridClass} w-full h-full content-start">
+                                ${labelsHtml}
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        // Execute Native Browser Print from Preview Modal
+        function executeBrowserPrint() {
+            window.print();
+        }
+
+        // Helper: Escape HTML to prevent XSS
+        function escapeHtml(str) {
+            if (!str) return '';
+            return str
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;")
+                .replace(/'/g, "&#039;");
+        }
+
+        // Helper: Non-blocking Toast Notification
+        let toastTimeout;
+        function showToast(msg, icon = '✅') {
+            const box = document.getElementById('toast-box');
+            document.getElementById('toast-message').textContent = msg;
+            document.getElementById('toast-icon').textContent = icon;
+            
+            box.classList.remove('translate-y-20', 'opacity-0');
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                box.classList.add('translate-y-20', 'opacity-0');
+            }, 2600);
+        }
+    </script>
+</body>
+</html>

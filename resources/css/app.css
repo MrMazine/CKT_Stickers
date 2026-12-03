@@ -1,0 +1,175 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+    --print-margin: 8mm;
+}
+
+body {
+    font-family: 'Cairo', sans-serif;
+}
+
+.admin-header-font {
+    font-family: 'Amiri', serif;
+}
+
+/* Refined UI Component Utilities */
+@layer components {
+    .pro-card {
+        @apply bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-soft transition-colors;
+    }
+    .pro-input {
+        @apply w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800/90 text-slate-900 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500 px-3 py-2 text-xs font-semibold focus:ring-2 focus:ring-emerald-500/40 focus:border-emerald-500 outline-none transition;
+    }
+    .pro-select {
+        @apply w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-slate-100 px-3 py-2 text-xs font-bold focus:ring-2 focus:ring-emerald-500/40 focus:border-emerald-500 outline-none transition;
+    }
+    .pro-label {
+        @apply block text-[11px] font-bold text-slate-600 dark:text-slate-300 mb-1;
+    }
+    .pro-btn-primary {
+        @apply bg-emerald-600 hover:bg-emerald-500 active:bg-emerald-700 text-white font-bold rounded-xl shadow-sm transition inline-flex items-center justify-center gap-2;
+    }
+    .pro-btn-secondary {
+        @apply bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 border border-slate-300 dark:border-slate-700 font-bold rounded-xl transition inline-flex items-center justify-center gap-2;
+    }
+}
+
+/* Custom sleek scrollbars */
+::-webkit-scrollbar {
+    width: 7px;
+    height: 7px;
+}
+::-webkit-scrollbar-track {
+    background: transparent;
+}
+::-webkit-scrollbar-thumb {
+    background: rgba(148, 163, 184, 0.4);
+    border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+    background: rgba(100, 116, 139, 0.6);
+}
+
+/* Sticker Paper Isolation — Always White Paper Regardless of UI Dark Mode */
+.paper-surface {
+    background-color: #ffffff !important;
+    color: #0f172a !important;
+}
+
+/* Classic Ornamental Moroccan Administrative Frame */
+.moroccan-frame {
+    border: 2.5px solid #1e293b;
+    position: relative;
+}
+.moroccan-frame::after {
+    content: '';
+    position: absolute;
+    top: 3px;
+    left: 3px;
+    right: 3px;
+    bottom: 3px;
+    border: 1px solid #475569;
+    pointer-events: none;
+}
+
+/* Modern Minimal Frame */
+.modern-frame {
+    border: 2px solid #0f172a;
+    border-radius: 6px;
+    position: relative;
+}
+
+/* High-Contrast B&W / Ink-Saver Mode */
+.ink-saver-mode .sticker-colored-bg {
+    background-color: #ffffff !important;
+    color: #000000 !important;
+    border: 2px solid #000000 !important;
+}
+.ink-saver-mode .sticker-light-bg {
+    background-color: #ffffff !important;
+    color: #000000 !important;
+    border-color: #000000 !important;
+}
+.ink-saver-mode .sticker-dark-badge {
+    background-color: #ffffff !important;
+    color: #000000 !important;
+    border: 2px solid #000000 !important;
+}
+.ink-saver-mode .moroccan-frame,
+.ink-saver-mode .modern-frame {
+    border-color: #000000 !important;
+}
+.ink-saver-mode .moroccan-frame::after {
+    border-color: #333333 !important;
+}
+
+/* Crop Corner Marks */
+.cut-guide {
+    position: relative;
+}
+.show-cut-guides .cut-guide {
+    border: 1px dashed #94a3b8;
+}
+.hide-cut-guides .cut-guide {
+    border: 1px solid transparent;
+}
+
+/* Exact A4 Print Styles */
+@media print {
+    @page {
+        size: A4 portrait;
+        margin: 0;
+    }
+
+    html, body {
+        background: #ffffff !important;
+        color: #0f172a !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        width: 210mm !important;
+        overflow: visible !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+    }
+
+    .no-print {
+        display: none !important;
+    }
+
+    .print-only-root {
+        display: block !important;
+        position: static !important;
+        inset: auto !important;
+        background: transparent !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        overflow: visible !important;
+    }
+
+    .a4-page-wrapper {
+        margin: 0 !important;
+        padding: 0 !important;
+        display: block !important;
+        break-after: page;
+        page-break-after: always;
+    }
+
+    .a4-page-wrapper:last-child {
+        break-after: auto;
+        page-break-after: auto;
+    }
+
+    .a4-preview-page {
+        box-shadow: none !important;
+        border: none !important;
+        margin: 0 !important;
+        width: 210mm !important;
+        height: 297mm !important;
+        min-height: 297mm !important;
+        max-height: 297mm !important;
+        overflow: hidden !important;
+        box-sizing: border-box !important;
+    }
+}
